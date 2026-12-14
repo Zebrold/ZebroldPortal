@@ -1,0 +1,202 @@
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #130709;
+}
+
+/* Element defaults per page type. The page itself carries everything else. */
+.page-app a {
+  color: #f2b8c1;
+}
+.page-app a:hover {
+  color: #f2b8c1;
+}
+.page-app input:focus,
+.page-app select:focus,
+.page-app textarea:focus {
+  outline: 2px solid #7b2d36;
+  outline-offset: 1px;
+}
+.page-app input::placeholder,
+.page-app textarea::placeholder {
+  color: #9c878b;
+}
+.page-app select option {
+  background: #2a0f14;
+  color: #f5ecee;
+}
+.page-app input,
+.page-app select,
+.page-app textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecee;
+  color-scheme: dark;
+}
+
+.page-login h1,
+.page-login h2,
+.page-login h3 {
+  color: #f5ecee;
+}
+.page-login a {
+  color: #f5ecee;
+}
+.page-login a:hover {
+  color: #ffffff;
+}
+.page-login input:focus {
+  outline: 2px solid #111111;
+  outline-offset: 1px;
+}
+.page-login input::placeholder,
+.page-login textarea::placeholder {
+  color: #9c878b;
+}
+.page-login select option {
+  background: #2a0f14;
+  color: #f5ecee;
+}
+.page-login input,
+.page-login select,
+.page-login textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecee;
+  color-scheme: dark;
+}
+
+.page-careers-login a {
+  color: #f5ecee;
+}
+.page-careers-login a:hover {
+  color: #ffffff;
+}
+.page-careers-login input:focus {
+  outline: 2px solid #111111;
+  outline-offset: 1px;
+}
+.page-careers-login input::placeholder,
+.page-careers-login textarea::placeholder {
+  color: #9c878b;
+}
+.page-careers-login select option {
+  background: #2a0f14;
+  color: #f5ecee;
+}
+.page-careers-login input,
+.page-careers-login select,
+.page-careers-login textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecee;
+  color-scheme: dark;
+}
+
+.page-chat h1,
+.page-chat h2,
+.page-chat h3 {
+  color: #f5ecee;
+}
+.page-chat a {
+  color: #1d9bd1;
+}
+.page-chat a:hover {
+  color: #59b7e0;
+}
+.page-chat input:focus {
+  outline: none;
+}
+.page-chat input::placeholder,
+.page-chat textarea::placeholder {
+  color: #9c878b;
+}
+.page-chat select option {
+  background: #2a0f14;
+  color: #f5ecee;
+}
+.page-chat input,
+.page-chat select,
+.page-chat textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecee;
+  color-scheme: dark;
+}
+
+.page-chat-mobile input:focus {
+  outline: none;
+}
+.page-chat-mobile input::placeholder {
+  color: #9c878b;
+}
+.page-chat-mobile *::-webkit-scrollbar {
+  display: none;
+}
+.page-chat-mobile button {
+  font-family: inherit;
+}
+.page-chat-mobile input,
+.page-chat-mobile select,
+.page-chat-mobile textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecee;
+  color-scheme: dark;
+}
+
+.page-home h1,
+.page-home h2,
+.page-home h3 {
+  color: #f5ecee;
+}
+.page-home a {
+  color: #f5ecee;
+}
+.page-home a:hover {
+  color: #ffffff;
+}
+.page-home input::placeholder,
+.page-home textarea::placeholder {
+  color: #9c878b;
+}
+.page-home select option {
+  background: #2a0f14;
+  color: #f5ecee;
+}
+.page-home input,
+.page-home select,
+.page-home textarea {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5ecee;
+  color-scheme: dark;
+}
+
+.page-missing {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  font-family: Lato, system-ui, sans-serif;
+  color: #f5ecee;
+  background: radial-gradient(1500px 760px at 55% 0%, #3a1219 0%, #1a0a0d 70%, #130709 100%);
+}
+.page-missing h1,
+.page-missing p {
+  margin: 0;
+}
+.page-missing p {
+  color: #cdbbbe;
+}
+.page-missing a {
+  color: #f2b8c1;
+  font-weight: 700;
+}
