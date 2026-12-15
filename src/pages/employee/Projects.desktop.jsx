@@ -454,7 +454,7 @@ export default class EmployeeProjectsDesktop extends Component {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                 <Link
-                  to="/employee/chat"
+                  to="/chat"
                   aria-label="Start a call"
                   style={{ display: 'flex', gap: '4px', alignItems: 'center' }}
                 >
@@ -496,7 +496,7 @@ export default class EmployeeProjectsDesktop extends Component {
                 Overview
               </span>
               <Link
-                to="/employee/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -571,7 +571,7 @@ export default class EmployeeProjectsDesktop extends Component {
                     Task board
                   </Link>
                   <Link
-                    to="/employee/chat"
+                    to="/chat"
                     style={{
                       padding: '10px 16px',
                       background: '#7B2D36',
@@ -628,7 +628,7 @@ export default class EmployeeProjectsDesktop extends Component {
                     <h2 style={{ fontSize: '15px', fontWeight: '700', margin: '0' }}>{v.name}</h2>
                     <span style={{ display: 'flex', gap: '8px' }}>
                       <Link
-                        to="/employee/chat"
+                        to="/chat"
                         style={{
                           height: '34px',
                           padding: '0 12px',
@@ -1417,7 +1417,7 @@ export default class EmployeeProjectsDesktop extends Component {
                       {'People & Status'}
                     </Link>
                     <Link
-                      to="/employee/chat"
+                      to="/chat"
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -1534,7 +1534,7 @@ export default class EmployeeProjectsDesktop extends Component {
                   </div>
                   <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                     <Link
-                      to="/employee/chat"
+                      to="/chat"
                       style={{
                         padding: '9px 14px',
                         background: '#7B2D36',

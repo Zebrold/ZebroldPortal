@@ -15,5 +15,5 @@ export default [
       'no-unused-vars': ['error', { args: 'none' }],
     },
   },
-  { files: ['*.config.js'], languageOptions: { globals: globals.node } },
+  { files: ['*.config.js', 'scripts/**', 'supabase/**'], languageOptions: { globals: globals.node } },
 ];

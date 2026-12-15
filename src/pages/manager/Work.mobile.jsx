@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { MeInitials } from '../../components/live/Me.jsx';
 import { Link } from 'react-router-dom';
 import SmartLink from '../../components/SmartLink.jsx';
 import { media } from '../../assets/media.js';
@@ -388,7 +389,7 @@ export default class ManagerWorkMobile extends Component {
                 fontSize: '12px',
               }}
             >
-              KR
+              <MeInitials />
               <span style={css(v.presenceDotM)} />
             </span>
           </div>

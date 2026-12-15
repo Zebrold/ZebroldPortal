@@ -1665,7 +1665,7 @@ export default class ManagerIdCardMobile extends Component {
                   {'People & Status'}
                 </Link>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -1751,7 +1751,7 @@ export default class ManagerIdCardMobile extends Component {
               </div>
               <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     padding: '9px 14px',
                     background: '#7B2D36',

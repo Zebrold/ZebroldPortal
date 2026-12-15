@@ -2,12 +2,27 @@ import { Component } from 'react';
 import { Link } from 'react-router-dom';
 import { media } from '../../assets/media.js';
 import { css } from '../../lib/css.js';
+import { registerCandidate } from '../../lib/auth.js';
 
-export default class CareersLoginDesktop extends Component {
+const field = {
+  height: '48px',
+  border: '1.5px solid rgba(255,255,255,0.12)',
+  borderRadius: '8px',
+  padding: '0 14px',
+  font: '15px Lato, sans-serif',
+};
+
+// Candidates create their Careers account here; everyone else signs in on the one sign-in page.
+export default class RegisterDesktop extends Component {
   constructor(p) {
     super(p);
     this.state = {
-      up: false,
+      name: '',
+      email: '',
+      mobile: '',
+      pw: '',
+      agree: false,
+      busy: false,
       who: 'Student',
       col: '',
       colTxt: '',
@@ -21,7 +36,6 @@ export default class CareersLoginDesktop extends Component {
     };
   }
   renderVals() {
-    const up = this.state.up;
     const S = this.state;
     const vv = (e) => (e && e.target ? e.target.value : '');
     const chipS = (on) =>
@@ -76,8 +90,6 @@ export default class CareersLoginDesktop extends Component {
       err2: S.err2,
       errOn2: !!S.err2,
       ready: !need,
-      notReady: !!need,
-      block: () => this.setState({ err2: need }),
     };
     const tab = (on) =>
       'flex: 1; height: 44px; border: none; border-radius: 8px; font: 700 15px Lato, sans-serif; cursor: pointer; ' +
@@ -85,17 +97,49 @@ export default class CareersLoginDesktop extends Component {
         ? 'background: rgba(255,255,255,0.065); color: #F5ECEE; box-shadow: 0 1px 3px rgba(0,0,0,0.12)'
         : 'background: transparent; color: #CDBBBE');
     return {
-      forgot: () => this.setState({ err: 'A password reset link has been sent to your registered mobile and email.' }),
       ...prof,
-      isUp: up,
-      isIn: !up,
-      showIn: () => this.setState({ up: false }),
-      showUp: () => this.setState({ up: true }),
-      inStyle: tab(!up),
-      upStyle: tab(up),
-      heading: up ? 'Create your candidate account' : 'Welcome back',
-      sub: up ? 'You can save roles, apply and upload documents.' : 'Sign in to see and track your applications.',
-      cta: up ? 'Create account' : 'Sign in',
+      showIn: () => this.props.navigate('/'),
+      inStyle: tab(false),
+      upStyle: tab(true),
+      heading: 'Create your candidate account',
+      sub: 'You can save roles, apply and upload documents.',
+      cta: S.busy ? 'Creating account…' : 'Create account',
+      busy: S.busy,
+      name: S.name,
+      email: S.email,
+      mobile: S.mobile,
+      pw: S.pw,
+      agree: S.agree,
+      onName: (e) => this.setState({ name: vv(e), err2: '' }),
+      onEmail: (e) => this.setState({ email: vv(e), err2: '' }),
+      onMobile: (e) => this.setState({ mobile: vv(e), err2: '' }),
+      onPw: (e) => this.setState({ pw: vv(e), err2: '' }),
+      onAgree: (e) => this.setState({ agree: !!(e && e.target && e.target.checked), err2: '' }),
+      // After the account is created the sign-in screen opens the Careers portal.
+      submit: async (e) => {
+        e.preventDefault();
+        if (S.busy) return;
+        if (need) return this.setState({ err2: need });
+        this.setState({ busy: true });
+        const profile = isStudent
+          ? { who: S.who, college: colName, course: S.course, year: S.yr, roll: S.roll.trim() }
+          : { who: S.who, experience: S.exp, company: S.comp.trim(), role: S.role.trim() };
+        const result = await registerCandidate({
+          name: S.name,
+          email: S.email,
+          mobile: S.mobile,
+          password: S.pw,
+          agreed: S.agree,
+          profile,
+        });
+        if (result.error) this.setState({ busy: false, err2: result.error });
+        else if (result.confirm)
+          this.props.navigate("/", {
+            state: {
+              info: `Almost done: we sent a confirmation link to ${result.confirm}. Open it, then sign in here with your email and password.`,
+            },
+          });
+      },
     };
   }
 
@@ -182,9 +226,9 @@ export default class CareersLoginDesktop extends Component {
               </div>
             </div>
           </div>
-          <Link to="/careers/jobs" style={{ fontWeight: '700', fontSize: '15px', color: '#FFFFFF' }}>
-            Browse open roles without an account →
-          </Link>
+          <div style={{ fontWeight: '700', fontSize: '15px', color: '#FFFFFF' }}>
+            Questions about a role? Write to careers@zebrold.in
+          </div>
         </section>
         <section
           style={{
@@ -196,16 +240,20 @@ export default class CareersLoginDesktop extends Component {
             boxSizing: 'border-box',
           }}
         >
-          <form style={{ width: '100%', maxWidth: '420px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <form
+            onSubmit={v.submit}
+            noValidate
+            style={{ width: '100%', maxWidth: '420px', display: 'flex', flexDirection: 'column', gap: '18px' }}
+          >
             <div
               role="tablist"
               aria-label="Account"
               style={{ display: 'flex', background: 'rgba(255,255,255,0.065)', borderRadius: '10px', padding: '4px' }}
             >
-              <button type="button" role="tab" onClick={v.showIn} style={css(v.inStyle)}>
+              <button type="button" role="tab" aria-selected="false" onClick={v.showIn} style={css(v.inStyle)}>
                 Sign in
               </button>
-              <button type="button" role="tab" onClick={v.showUp} style={css(v.upStyle)}>
+              <button type="button" role="tab" aria-selected="true" style={css(v.upStyle)}>
                 Create account
               </button>
             </div>
@@ -411,8 +459,83 @@ export default class CareersLoginDesktop extends Component {
                 </label>
               </div>
             ) : null}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <label htmlFor="fn" style={{ fontSize: '14px', fontWeight: '700' }}>
+                Full name
+              </label>
+              <input
+                id="fn"
+                type="text"
+                autoComplete="name"
+                placeholder="As on your ID"
+                value={v.name}
+                onChange={v.onName}
+                style={field}
+              />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <label htmlFor="em" style={{ fontSize: '14px', fontWeight: '700' }}>
+                Email
+              </label>
+              <input
+                id="em"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={v.email}
+                onChange={v.onEmail}
+                style={field}
+              />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <label htmlFor="ph" style={{ fontSize: '14px', fontWeight: '700' }}>
+                Mobile number
+              </label>
+              <input
+                id="ph"
+                type="tel"
+                autoComplete="tel"
+                placeholder="+91"
+                value={v.mobile}
+                onChange={v.onMobile}
+                style={field}
+              />
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <label htmlFor="cpw" style={{ fontSize: '14px', fontWeight: '700' }}>
+                Password
+              </label>
+              <input
+                id="cpw"
+                type="password"
+                autoComplete="new-password"
+                placeholder="At least 8 characters"
+                value={v.pw}
+                onChange={v.onPw}
+                style={field}
+              />
+            </div>
+            <label
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '10px',
+                fontSize: '14px',
+                color: '#CDBBBE',
+                lineHeight: '1.5',
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={v.agree}
+                onChange={v.onAgree}
+                style={{ width: '18px', height: '18px', marginTop: '2px', accentColor: '#7B2D36' }}
+              />
+              I agree that Zebrold IHL may keep my details to process my applications.
+            </label>
             {v.errOn2 ? (
               <div
+                role="alert"
                 style={{
                   padding: '10px 12px',
                   borderRadius: '8px',
@@ -425,197 +548,27 @@ export default class CareersLoginDesktop extends Component {
                 {v.err2}
               </div>
             ) : null}
-            {v.isUp ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label htmlFor="fn" style={{ fontSize: '14px', fontWeight: '700' }}>
-                  Full name
-                </label>
-                <input
-                  id="fn"
-                  type="text"
-                  placeholder="As on your ID"
-                  style={{
-                    height: '48px',
-                    border: '1.5px solid rgba(255,255,255,0.12)',
-                    borderRadius: '8px',
-                    padding: '0 14px',
-                    font: '15px Lato, sans-serif',
-                  }}
-                />
-              </div>
-            ) : null}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <label htmlFor="em" style={{ fontSize: '14px', fontWeight: '700' }}>
-                Email
-              </label>
-              <input
-                id="em"
-                type="email"
-                placeholder="you@example.com"
-                style={{
-                  height: '48px',
-                  border: '1.5px solid rgba(255,255,255,0.12)',
-                  borderRadius: '8px',
-                  padding: '0 14px',
-                  font: '15px Lato, sans-serif',
-                }}
-              />
-            </div>
-            {v.isUp ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <label htmlFor="ph" style={{ fontSize: '14px', fontWeight: '700' }}>
-                  Mobile number
-                </label>
-                <input
-                  id="ph"
-                  type="tel"
-                  placeholder="+91"
-                  style={{
-                    height: '48px',
-                    border: '1.5px solid rgba(255,255,255,0.12)',
-                    borderRadius: '8px',
-                    padding: '0 14px',
-                    font: '15px Lato, sans-serif',
-                  }}
-                />
-              </div>
-            ) : null}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <label htmlFor="cpw" style={{ fontSize: '14px', fontWeight: '700' }}>
-                  Password
-                </label>
-                {v.isIn ? (
-                  <button
-                    type="button"
-                    onClick={v.forgot}
-                    style={{
-                      fontSize: '14px',
-                      fontWeight: '400',
-                      border: 'none',
-                      background: 'none',
-                      padding: '0',
-                      color: 'inherit',
-                      cursor: 'pointer',
-                      textDecoration: 'underline',
-                    }}
-                  >
-                    Forgot?
-                  </button>
-                ) : null}
-              </div>
-              <input
-                id="cpw"
-                type="password"
-                placeholder="••••••••"
-                style={{
-                  height: '48px',
-                  border: '1.5px solid rgba(255,255,255,0.12)',
-                  borderRadius: '8px',
-                  padding: '0 14px',
-                  font: '15px Lato, sans-serif',
-                }}
-              />
-            </div>
-            {v.isUp ? (
-              <label
-                style={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px',
-                  fontSize: '14px',
-                  color: '#CDBBBE',
-                  lineHeight: '1.5',
-                }}
-              >
-                <input
-                  type="checkbox"
-                  style={{ width: '18px', height: '18px', marginTop: '2px', accentColor: '#111111' }}
-                />
-                I agree that Zebrold IHL may keep my details to process my applications.
-              </label>
-            ) : null}
-            {v.ready ? (
-              <Link
-                to="/careers/status"
-                style={{
-                  height: '50px',
-                  background: '#7B2D36',
-                  color: '#FFFFFF',
-                  borderRadius: '8px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: '700',
-                  fontSize: '16px',
-                  textDecoration: 'none',
-                }}
-              >
-                {v.cta}
-              </Link>
-            ) : null}
-            {v.notReady ? (
-              <button
-                type="button"
-                onClick={v.block}
-                style={{
-                  height: '50px',
-                  width: '100%',
-                  border: 'none',
-                  background: '#7B2D36',
-                  opacity: '0.55',
-                  color: '#FFFFFF',
-                  borderRadius: '8px',
-                  font: '700 16px Lato, sans-serif',
-                  cursor: 'pointer',
-                }}
-              >
-                {v.cta}
-              </button>
-            ) : null}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#9C878B', fontSize: '13px' }}>
-              <div style={{ flex: '1', height: '1px', background: 'rgba(255,255,255,0.12)' }} />
-              or
-              <div style={{ flex: '1', height: '1px', background: 'rgba(255,255,255,0.12)' }} />
-            </div>
-            <Link
-              to="/careers/status"
+            <button
+              type="submit"
+              disabled={v.busy}
               style={{
                 height: '50px',
-                border: '1.5px solid rgba(255,255,255,0.12)',
+                width: '100%',
+                border: 'none',
+                background: '#7B2D36',
+                opacity: v.ready ? '1' : '0.55',
+                color: '#FFFFFF',
                 borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: '700',
-                fontSize: '15px',
-                textDecoration: 'none',
-                color: '#F5ECEE',
+                font: '700 16px Lato, sans-serif',
+                cursor: v.busy ? 'wait' : 'pointer',
               }}
             >
-              Continue with Google
-            </Link>
-            <Link
-              to="/careers/status"
-              style={{
-                height: '50px',
-                border: '1.5px solid rgba(255,255,255,0.12)',
-                borderRadius: '8px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontWeight: '700',
-                fontSize: '15px',
-                textDecoration: 'none',
-                color: '#F5ECEE',
-              }}
-            >
-              Continue with LinkedIn
-            </Link>
+              {v.cta}
+            </button>
             <p style={{ textAlign: 'center', fontSize: '14px', color: '#B9A6AA', margin: '6px 0 0' }}>
-              Already work here?{' '}
-              <Link to="/employee/login" style={{ fontWeight: '700' }}>
-                Employee sign in
+              Already have an account, or work at Zebrold IHL?{' '}
+              <Link to="/" style={{ fontWeight: '700' }}>
+                Sign in
               </Link>
             </p>
           </form>

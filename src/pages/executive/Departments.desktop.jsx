@@ -170,7 +170,7 @@ export default class ExecutiveDepartmentsDesktop extends Component {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                 <Link
-                  to="/employee/chat"
+                  to="/chat"
                   aria-label="Start a call"
                   style={{ display: 'flex', gap: '4px', alignItems: 'center' }}
                 >
@@ -212,7 +212,7 @@ export default class ExecutiveDepartmentsDesktop extends Component {
                 Overview
               </span>
               <Link
-                to="/employee/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -894,7 +894,7 @@ export default class ExecutiveDepartmentsDesktop extends Component {
                   </div>
                   <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                     <Link
-                      to="/employee/chat"
+                      to="/chat"
                       style={{
                         padding: '9px 14px',
                         background: '#7B2D36',

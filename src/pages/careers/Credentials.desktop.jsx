@@ -1371,7 +1371,7 @@ export default class CareersCredentialsDesktop extends Component {
                         }}
                       >
                         <Link
-                          to="/employee/login"
+                          to="/logout?next=/employee/dashboard"
                           style={{
                             height: '46px',
                             border: 'none',

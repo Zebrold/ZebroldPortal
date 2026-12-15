@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { MeInitials } from '../../components/live/Me.jsx';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { media } from '../../assets/media.js';
@@ -246,7 +247,7 @@ export default class CareersAssessMobile extends Component {
                 fontSize: '12px',
               }}
             >
-              RK
+              <MeInitials />
               <span style={css(v.presenceDotM)} />
             </span>
           </div>

@@ -222,7 +222,7 @@ export default class ManagerPeopleMobile extends Component {
             </div>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   padding: '10px 14px',
                   border: '1px solid rgba(255,255,255,0.12)',
@@ -344,7 +344,7 @@ export default class ManagerPeopleMobile extends Component {
                     <div style={{ fontSize: '12px', fontWeight: '700', marginTop: '2px' }}>{p.st}</div>
                   </div>
                   <Link
-                    to="/manager/chat"
+                    to="/chat"
                     style={{
                       height: '34px',
                       padding: '0 12px',
@@ -580,7 +580,7 @@ export default class ManagerPeopleMobile extends Component {
                   Task Board
                 </Link>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -698,7 +698,7 @@ export default class ManagerPeopleMobile extends Component {
               </div>
               <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     padding: '9px 14px',
                     background: '#7B2D36',

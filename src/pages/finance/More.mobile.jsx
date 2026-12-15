@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { MeInitials } from '../../components/live/Me.jsx';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { media } from '../../assets/media.js';
@@ -83,7 +84,7 @@ export default class FinanceMoreMobile extends Component {
                 fontSize: '12px',
               }}
             >
-              RA
+              <MeInitials />
             </span>
           </div>
           <div style={{ marginTop: '14px' }}>
@@ -256,25 +257,7 @@ export default class FinanceMoreMobile extends Component {
           </Link>
           <div style={{ display: 'flex', gap: '10px', marginTop: '18px' }}>
             <Link
-              to="/"
-              style={{
-                flex: '1',
-                height: '46px',
-                border: '1.5px solid rgba(255,255,255,0.12)',
-                borderRadius: '10px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textDecoration: 'none',
-                color: '#F5ECEE',
-                fontWeight: '700',
-                fontSize: '14px',
-              }}
-            >
-              Switch portal
-            </Link>
-            <Link
-              to="/finance/login"
+              to="/logout"
               style={{
                 flex: '1',
                 height: '46px',

@@ -432,7 +432,7 @@ export default class ManagerTeamDesktop extends Component {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   aria-label="Start a call"
                   style={{ display: 'flex', gap: '4px', alignItems: 'center' }}
                 >
@@ -474,7 +474,7 @@ export default class ManagerTeamDesktop extends Component {
                 Overview
               </span>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -718,7 +718,7 @@ export default class ManagerTeamDesktop extends Component {
                   </p>
                   <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
                     <Link
-                      to="/manager/chat"
+                      to="/chat"
                       style={{
                         padding: '0 16px',
                         border: '1px solid rgba(255,255,255,0.18)',

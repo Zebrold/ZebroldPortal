@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { MeInitials } from '../../components/live/Me.jsx';
 import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { media } from '../../assets/media.js';
@@ -124,7 +125,7 @@ export default class ExecutiveReportsMobile extends Component {
                 fontSize: '12px',
               }}
             >
-              HS
+              <MeInitials />
               <span style={css(v.presenceDotM)} />
             </span>
           </div>
@@ -1223,7 +1224,7 @@ export default class ExecutiveReportsMobile extends Component {
               </div>
               <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                 <Link
-                  to="/employee/chat"
+                  to="/chat"
                   style={{
                     padding: '9px 14px',
                     background: '#7B2D36',

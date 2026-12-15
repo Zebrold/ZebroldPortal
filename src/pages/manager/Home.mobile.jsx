@@ -177,7 +177,7 @@ export default class ManagerHomeMobile extends Component {
         'S. Rao mentioned you in manufacturing-dept',
         '“please share the torque sheet template with the night shift”',
         '07:00',
-        '/manager/chat',
+        '/chat',
       ],
       [
         'Approvals',
@@ -200,7 +200,7 @@ export default class ManagerHomeMobile extends Component {
         '6 Dec',
         '/manager/projects',
       ],
-      ['Messages', 'Meera J. sent you a file', 'QC-14_torque_template.xlsx', '5 Dec', '/manager/chat'],
+      ['Messages', 'Meera J. sent you a file', 'QC-14_torque_template.xlsx', '5 Dec', '/chat'],
       [
         'Benefits',
         'January food credit scheduled',
@@ -770,7 +770,7 @@ export default class ManagerHomeMobile extends Component {
                     New task update
                   </Link>
                   <Link
-                    to="/manager/chat"
+                    to="/chat"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -1104,7 +1104,7 @@ export default class ManagerHomeMobile extends Component {
                 <h2 style={{ fontSize: '15px', fontWeight: '700', margin: '0' }}>Latest messages</h2>
               </div>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   gap: '10px',
@@ -1150,7 +1150,7 @@ export default class ManagerHomeMobile extends Component {
                 </div>
               </Link>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   gap: '10px',
@@ -1196,7 +1196,7 @@ export default class ManagerHomeMobile extends Component {
                 </div>
               </Link>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   gap: '10px',
@@ -1242,7 +1242,7 @@ export default class ManagerHomeMobile extends Component {
                 </div>
               </Link>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   gap: '10px',
@@ -1288,7 +1288,7 @@ export default class ManagerHomeMobile extends Component {
                 </div>
               </Link>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   height: '34px',
                   padding: '0 12px',
@@ -1887,7 +1887,7 @@ export default class ManagerHomeMobile extends Component {
                   {'People & Status'}
                 </Link>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -2004,7 +2004,7 @@ export default class ManagerHomeMobile extends Component {
               </div>
               <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     padding: '9px 14px',
                     background: '#7B2D36',

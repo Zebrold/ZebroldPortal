@@ -1,6 +1,9 @@
 // Navigation shared by every manager page. `active` is the page name from routes.js; `v` carries the presence dot.
 import { Link } from 'react-router-dom';
 import Icon from '../Icon.jsx';
+import { MeName, MeTitle } from '../live/Me.jsx';
+import { PageFinder } from '../live/PageFinder.jsx';
+import { SidebarPeople } from '../live/SidebarPeople.jsx';
 import { media } from '../../assets/media.js';
 import { css } from '../../lib/css.js';
 
@@ -215,18 +218,14 @@ export function TopBar() {
         }}
       >
         <Icon name="search" size={16} />
-        <input
-          aria-label="Search Zebrold IHL"
-          placeholder="Search Zebrold IHL"
-          style={{
+        <PageFinder portal="manager" label="Search Zebrold IHL" placeholder="Search Zebrold IHL" style={{
             flex: '1',
             border: 'none',
             outline: 'none',
             background: 'transparent',
             color: '#FFFFFF',
             font: '14px Lato, sans-serif',
-          }}
-        />
+          }} />
       </label>
       <span
         style={{
@@ -242,7 +241,7 @@ export function TopBar() {
           fontSize: '12px',
         }}
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="K. Raman">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="Your profile">
           <circle cx="12" cy="8.5" r="4.2" />
           <path d="M3.5 22c0-4.8 3.8-7.8 8.5-7.8s8.5 3 8.5 7.8z" />
         </svg>
@@ -318,8 +317,8 @@ export function Rail({ active, v }) {
         </span>
         Projects
       </Link>
-      <Link to="/manager/chat" style={railLink}>
-        <span style={railTile}>
+      <Link to="/chat" style={active === 'Chat' ? railLinkActive : railLink}>
+        <span style={active === 'Chat' ? railTileActive : railTile}>
           <Icon name="chat" />
         </span>
         Chat
@@ -390,7 +389,7 @@ export function Rail({ active, v }) {
         <Icon name="plus" size={18} />
       </span>
       <Link
-        to="/manager/login"
+        to="/logout"
         aria-label="Sign out"
         style={{
           position: 'relative',
@@ -407,7 +406,7 @@ export function Rail({ active, v }) {
           textDecoration: 'none',
         }}
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="K. Raman">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="Your profile">
           <circle cx="12" cy="8.5" r="4.2" />
           <path d="M3.5 22c0-4.8 3.8-7.8 8.5-7.8s8.5 3 8.5 7.8z" />
         </svg>
@@ -490,17 +489,17 @@ export function Sidebar({ active, v, showPresence = true }) {
             flex: 'none',
           }}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="K. Raman">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="Your profile">
             <circle cx="12" cy="8.5" r="4.2" />
             <path d="M3.5 22c0-4.8 3.8-7.8 8.5-7.8s8.5 3 8.5 7.8z" />
           </svg>
         </span>
         <span style={{ flex: '1', minWidth: '0' }}>
           <span style={{ display: 'block', fontSize: '14px', fontWeight: '700', color: '#FFFFFF', lineHeight: '1.25' }}>
-            K. Raman
+            <MeName />
           </span>
           <span style={{ display: 'block', fontSize: '12.5px', color: '#F3E3E6', lineHeight: '1.3' }}>
-            Assembly lead
+            <MeTitle />
           </span>
         </span>
         <span
@@ -549,18 +548,14 @@ export function Sidebar({ active, v, showPresence = true }) {
         }}
       >
         <Icon name="search" size={15} />
-        <input
-          aria-label="Find a page"
-          placeholder="Find a page…"
-          style={{
+        <PageFinder portal="manager" label="Find a page" placeholder="Find a page…" style={{
             flex: '1',
             border: 'none',
             outline: 'none',
             background: 'transparent',
             color: '#FFFFFF',
             font: '14px Lato, sans-serif',
-          }}
-        />
+          }} />
       </label>
       <div>
         <div style={sideDiv}>Manager tools</div>
@@ -621,7 +616,7 @@ export function Sidebar({ active, v, showPresence = true }) {
         <Icon name="people" size={17} />
         <span style={sideSpan}>{'People & Status'}</span>
       </Link>
-      <Link to="/manager/chat" style={sideLink}>
+      <Link to="/chat" style={active === 'Chat' ? sideLinkActive : sideLink}>
         <Icon name="chat" size={17} />
         <span style={sideSpan}>Team Chat</span>
       </Link>
@@ -675,60 +670,7 @@ export function Sidebar({ active, v, showPresence = true }) {
         <Icon name="chevron-down" size={14} />
         Project teammates
       </div>
-      <Link to="/manager/chat" style={sideLink2}>
-        <span style={sideSpan2}>
-          SR
-          <span
-            style={{
-              position: 'absolute',
-              right: '-3px',
-              bottom: '-3px',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              border: '2px solid #C9475A',
-              background: '#2BAC76',
-            }}
-          />
-        </span>
-        S. Rao
-      </Link>
-      <Link to="/manager/chat" style={sideLink2}>
-        <span style={sideSpan2}>
-          MJ
-          <span
-            style={{
-              position: 'absolute',
-              right: '-3px',
-              bottom: '-3px',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              border: '2px solid #C9475A',
-              background: '#2BAC76',
-            }}
-          />
-        </span>
-        Meera J.
-      </Link>
-      <Link to="/manager/chat" style={sideLink2}>
-        <span style={sideSpan2}>
-          VN
-          <span
-            style={{
-              position: 'absolute',
-              right: '-3px',
-              bottom: '-3px',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              border: '2px solid #C9475A',
-              background: '#9A9A9A',
-            }}
-          />
-        </span>
-        Vikram N.
-      </Link>
+      <SidebarPeople scope='department' linkStyle={sideLink2} avatarStyle={sideSpan2} />
       <div>
         <div style={sideDiv}>Quick links</div>
         <a href="https://meet.google.com/new" target="_blank" rel="noopener" style={sideExternalLink}>
@@ -780,30 +722,6 @@ export function Sidebar({ active, v, showPresence = true }) {
           </span>
           <span style={sideSpan}>Zebrold IHL on LinkedIn</span>
           <span style={sideSpan4}>↗</span>
-        </a>
-        <a
-          href="data:text/plain;charset=utf-8,Zebrold%20IHL%20employee%20handbook%20and%20policies%20(demo%20copy)"
-          download="Zebrold_Handbook.txt"
-          style={sideExternalLink}
-        >
-          <span
-            style={{
-              width: '34px',
-              height: '26px',
-              borderRadius: '7px',
-              background: 'rgba(255,255,255,0.1)',
-              border: '1px solid rgba(255,255,255,0.14)',
-              boxSizing: 'border-box',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flex: 'none',
-            }}
-          >
-            <Icon name="handbook" size={15} strokeWidth={2.1} />
-          </span>
-          <span style={sideSpan}>{'Policies & handbook'}</span>
-          <span style={sideSpan4} />
         </a>
         <a href="mailto:it-helpdesk@zebrold.in?subject=Help%20request" style={sideExternalLink}>
           <span
@@ -887,7 +805,7 @@ export function TabBar({ active }) {
           <span>Work</span>
         </Link>
         <Link
-          to="/manager/chat"
+          to="/chat"
           style={active === 'Chat' ? tabLinkActive : tabLink}
           aria-current={active === 'Chat' ? 'page' : undefined}
         >

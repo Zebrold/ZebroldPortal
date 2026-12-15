@@ -364,7 +364,7 @@ export default class ManagerMyProfileDesktop extends Component {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   aria-label="Start a call"
                   style={{ display: 'flex', gap: '4px', alignItems: 'center' }}
                 >
@@ -406,7 +406,7 @@ export default class ManagerMyProfileDesktop extends Component {
                 Overview
               </span>
               <Link
-                to="/manager/chat"
+                to="/chat"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -2594,7 +2594,7 @@ export default class ManagerMyProfileDesktop extends Component {
                       {'People & Status'}
                     </Link>
                     <Link
-                      to="/manager/chat"
+                      to="/chat"
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -2681,7 +2681,7 @@ export default class ManagerMyProfileDesktop extends Component {
                   </div>
                   <div style={{ display: 'flex', gap: '8px', marginTop: 'auto' }}>
                     <Link
-                      to="/manager/chat"
+                      to="/chat"
                       style={{
                         padding: '9px 14px',
                         background: '#7B2D36',

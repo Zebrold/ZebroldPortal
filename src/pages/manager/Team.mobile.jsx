@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { MeInitials } from '../../components/live/Me.jsx';
 import { Link } from 'react-router-dom';
 import { media } from '../../assets/media.js';
 import { css } from '../../lib/css.js';
@@ -434,7 +435,7 @@ export default class ManagerTeamMobile extends Component {
                 fontSize: '12px',
               }}
             >
-              KR
+              <MeInitials />
               <span style={css(v.presenceDotM)} />
             </span>
           </div>
@@ -634,7 +635,7 @@ export default class ManagerTeamMobile extends Component {
               </p>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' }}>
                 <Link
-                  to="/manager/chat"
+                  to="/chat"
                   style={{
                     padding: '0 16px',
                     border: '1px solid rgba(255,255,255,0.18)',

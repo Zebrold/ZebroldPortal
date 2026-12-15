@@ -83,7 +83,7 @@ export default class EmployeeMoreMobile extends Component {
                 fontSize: '12px',
               }}
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="Ananya Iyer">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-label="Your profile">
                 <circle cx="12" cy="8.5" r="4.2" />
                 <path d="M3.5 22c0-4.8 3.8-7.8 8.5-7.8s8.5 3 8.5 7.8z" />
               </svg>
@@ -318,7 +318,7 @@ export default class EmployeeMoreMobile extends Component {
             <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
           </Link>
           <Link
-            to="/employee/chat"
+            to="/chat"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -529,25 +529,7 @@ export default class EmployeeMoreMobile extends Component {
           </Link>
           <div style={{ display: 'flex', gap: '10px', marginTop: '18px' }}>
             <Link
-              to="/"
-              style={{
-                flex: '1',
-                height: '46px',
-                border: '1.5px solid rgba(255,255,255,0.12)',
-                borderRadius: '10px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textDecoration: 'none',
-                color: '#F5ECEE',
-                fontWeight: '700',
-                fontSize: '14px',
-              }}
-            >
-              Switch portal
-            </Link>
-            <Link
-              to="/employee/login"
+              to="/logout"
               style={{
                 flex: '1',
                 height: '46px',

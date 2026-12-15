@@ -1,6 +1,9 @@
 // Navigation shared by every finance page. `active` is the page name from routes.js; `v` carries the presence dot.
 import { Link } from 'react-router-dom';
 import Icon from '../Icon.jsx';
+import { MeInitials, MeName, MeTitle } from '../live/Me.jsx';
+import { PageFinder } from '../live/PageFinder.jsx';
+import { SidebarPeople } from '../live/SidebarPeople.jsx';
 import { media } from '../../assets/media.js';
 import { css } from '../../lib/css.js';
 
@@ -186,18 +189,14 @@ export function TopBar() {
         }}
       >
         <Icon name="search" size={16} />
-        <input
-          aria-label="Search Zebrold IHL"
-          placeholder="Search Zebrold IHL"
-          style={{
+        <PageFinder portal="finance" label="Search Zebrold IHL" placeholder="Search Zebrold IHL" style={{
             flex: '1',
             border: 'none',
             outline: 'none',
             background: 'transparent',
             color: '#FFFFFF',
             font: '14px Lato, sans-serif',
-          }}
-        />
+          }} />
       </label>
       <span
         style={{
@@ -213,7 +212,7 @@ export function TopBar() {
           fontSize: '12px',
         }}
       >
-        RA
+        <MeInitials />
       </span>
       <span style={{ display: 'flex', padding: '4px' }}>
         <Icon name="help-circle" />
@@ -330,7 +329,7 @@ export function Rail({ active, v }) {
         <Icon name="plus" size={18} />
       </span>
       <Link
-        to="/finance/login"
+        to="/logout"
         aria-label="Sign out"
         style={{
           position: 'relative',
@@ -347,7 +346,7 @@ export function Rail({ active, v }) {
           textDecoration: 'none',
         }}
       >
-        RA
+        <MeInitials />
         <span
           style={
             v.presenceDot
@@ -427,14 +426,14 @@ export function Sidebar({ active, v, showPresence = true }) {
             flex: 'none',
           }}
         >
-          RA
+          <MeInitials />
         </span>
         <span style={{ flex: '1', minWidth: '0' }}>
           <span style={{ display: 'block', fontSize: '14px', fontWeight: '700', color: '#FFFFFF', lineHeight: '1.25' }}>
-            R. Agarwal
+            <MeName />
           </span>
           <span style={{ display: 'block', fontSize: '12.5px', color: '#F3E3E6', lineHeight: '1.3' }}>
-            Chief Financial Officer
+            <MeTitle />
           </span>
         </span>
         <span
@@ -483,18 +482,14 @@ export function Sidebar({ active, v, showPresence = true }) {
         }}
       >
         <Icon name="search" size={15} />
-        <input
-          aria-label="Find a page"
-          placeholder="Find a page…"
-          style={{
+        <PageFinder portal="finance" label="Find a page" placeholder="Find a page…" style={{
             flex: '1',
             border: 'none',
             outline: 'none',
             background: 'transparent',
             color: '#FFFFFF',
             font: '14px Lato, sans-serif',
-          }}
-        />
+          }} />
       </label>
       <div style={sideDiv}>
         <Icon name="chevron-down" size={14} />
@@ -524,60 +519,7 @@ export function Sidebar({ active, v, showPresence = true }) {
         <Icon name="chevron-down" size={14} />
         Finance team
       </div>
-      <Link to="/employee/chat" style={sideLink2}>
-        <span style={sideSpan2}>
-          RA
-          <span
-            style={{
-              position: 'absolute',
-              right: '-3px',
-              bottom: '-3px',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              border: '2px solid #C9475A',
-              background: '#2BAC76',
-            }}
-          />
-        </span>
-        R. Agarwal
-      </Link>
-      <Link to="/employee/chat" style={sideLink2}>
-        <span style={sideSpan2}>
-          KS
-          <span
-            style={{
-              position: 'absolute',
-              right: '-3px',
-              bottom: '-3px',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              border: '2px solid #C9475A',
-              background: '#2BAC76',
-            }}
-          />
-        </span>
-        K. Shah
-      </Link>
-      <Link to="/employee/chat" style={sideLink2}>
-        <span style={sideSpan2}>
-          PY
-          <span
-            style={{
-              position: 'absolute',
-              right: '-3px',
-              bottom: '-3px',
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              border: '2px solid #C9475A',
-              background: '#9A9A9A',
-            }}
-          />
-        </span>
-        Payroll desk
-      </Link>
+      <SidebarPeople scope={['finance']} linkStyle={sideLink2} avatarStyle={sideSpan2} />
       <div>
         <div style={sideDiv}>Quick links</div>
         <a href="https://meet.google.com/new" target="_blank" rel="noopener" style={sideExternalLink}>
@@ -629,30 +571,6 @@ export function Sidebar({ active, v, showPresence = true }) {
           </span>
           <span style={sideSpan}>Zebrold IHL on LinkedIn</span>
           <span style={sideSpan4}>↗</span>
-        </a>
-        <a
-          href="data:text/plain;charset=utf-8,Zebrold%20IHL%20employee%20handbook%20and%20policies%20(demo%20copy)"
-          download="Zebrold_Handbook.txt"
-          style={sideExternalLink}
-        >
-          <span
-            style={{
-              width: '34px',
-              height: '26px',
-              borderRadius: '7px',
-              background: 'rgba(255,255,255,0.1)',
-              border: '1px solid rgba(255,255,255,0.14)',
-              boxSizing: 'border-box',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flex: 'none',
-            }}
-          >
-            <Icon name="handbook" size={15} strokeWidth={2.1} />
-          </span>
-          <span style={sideSpan}>{'Policies & handbook'}</span>
-          <span style={sideSpan4} />
         </a>
         <a href="mailto:it-helpdesk@zebrold.in?subject=Help%20request" style={sideExternalLink}>
           <span
