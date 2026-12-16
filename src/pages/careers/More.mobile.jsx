@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../../components/Icon.jsx';
 import { media } from '../../assets/media.js';
 import { TabBar } from '../../components/shell/Careers.jsx';
+import { CareerStep } from '../../lib/careerSteps.jsx';
 
 export default class CareersMoreMobile extends Component {
   constructor(p) {
@@ -195,36 +196,38 @@ export default class CareersMoreMobile extends Component {
             <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Apply</span>
             <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
           </Link>
-          <Link
-            to="/careers/test-room"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              minHeight: '52px',
-              padding: '6px 4px',
-              borderBottom: '1px solid rgba(255,255,255,0.12)',
-              textDecoration: 'none',
-              color: '#F5ECEE',
-            }}
-          >
-            <span
+          <CareerStep slug="test-room">
+            <Link
+              to="/careers/test-room"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(201,71,90,0.14)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
+                gap: '14px',
+                minHeight: '52px',
+                padding: '6px 4px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                textDecoration: 'none',
+                color: '#F5ECEE',
               }}
             >
-              <Icon name="clipboard-check" size={19} />
-            </span>
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Test Room</span>
-            <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
-          </Link>
+              <span
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: 'rgba(201,71,90,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 'none',
+                }}
+              >
+                <Icon name="clipboard-check" size={19} />
+              </span>
+              <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Test Room</span>
+              <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
+            </Link>
+          </CareerStep>
           <Link
             to="/careers/status"
             style={{
@@ -255,156 +258,166 @@ export default class CareersMoreMobile extends Component {
             <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Application Status</span>
             <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
           </Link>
-          <Link
-            to="/careers/reviews"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              minHeight: '52px',
-              padding: '6px 4px',
-              borderBottom: '1px solid rgba(255,255,255,0.12)',
-              textDecoration: 'none',
-              color: '#F5ECEE',
-            }}
-          >
-            <span
+          <CareerStep slug="reviews">
+            <Link
+              to="/careers/reviews"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(201,71,90,0.14)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
+                gap: '14px',
+                minHeight: '52px',
+                padding: '6px 4px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                textDecoration: 'none',
+                color: '#F5ECEE',
               }}
             >
-              <Icon name="chat" size={19} />
-            </span>
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Reviews</span>
-            <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
-          </Link>
-          <Link
-            to="/careers/certifications"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              minHeight: '52px',
-              padding: '6px 4px',
-              borderBottom: '1px solid rgba(255,255,255,0.12)',
-              textDecoration: 'none',
-              color: '#F5ECEE',
-            }}
-          >
-            <span
+              <span
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: 'rgba(201,71,90,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 'none',
+                }}
+              >
+                <Icon name="chat" size={19} />
+              </span>
+              <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Reviews</span>
+              <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
+            </Link>
+          </CareerStep>
+          <CareerStep slug="certifications">
+            <Link
+              to="/careers/certifications"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(201,71,90,0.14)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
+                gap: '14px',
+                minHeight: '52px',
+                padding: '6px 4px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                textDecoration: 'none',
+                color: '#F5ECEE',
               }}
             >
-              <Icon name="award" size={19} />
-            </span>
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Certifications</span>
-            <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
-          </Link>
-          <Link
-            to="/careers/offer"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              minHeight: '52px',
-              padding: '6px 4px',
-              borderBottom: '1px solid rgba(255,255,255,0.12)',
-              textDecoration: 'none',
-              color: '#F5ECEE',
-            }}
-          >
-            <span
+              <span
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: 'rgba(201,71,90,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 'none',
+                }}
+              >
+                <Icon name="award" size={19} />
+              </span>
+              <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Certifications</span>
+              <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
+            </Link>
+          </CareerStep>
+          <CareerStep slug="offer">
+            <Link
+              to="/careers/offer"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(201,71,90,0.14)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
+                gap: '14px',
+                minHeight: '52px',
+                padding: '6px 4px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                textDecoration: 'none',
+                color: '#F5ECEE',
               }}
             >
-              <Icon name="file" size={19} />
-            </span>
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>{'Offer & Joining Agreements'}</span>
-            <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
-          </Link>
-          <Link
-            to="/careers/documents"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              minHeight: '52px',
-              padding: '6px 4px',
-              borderBottom: '1px solid rgba(255,255,255,0.12)',
-              textDecoration: 'none',
-              color: '#F5ECEE',
-            }}
-          >
-            <span
+              <span
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: 'rgba(201,71,90,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 'none',
+                }}
+              >
+                <Icon name="file" size={19} />
+              </span>
+              <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>{'Offer & Joining Agreements'}</span>
+              <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
+            </Link>
+          </CareerStep>
+          <CareerStep slug="documents">
+            <Link
+              to="/careers/documents"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(201,71,90,0.14)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
+                gap: '14px',
+                minHeight: '52px',
+                padding: '6px 4px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                textDecoration: 'none',
+                color: '#F5ECEE',
               }}
             >
-              <Icon name="folder" size={19} />
-            </span>
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Onboarding Documents</span>
-            <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
-          </Link>
-          <Link
-            to="/careers/joining"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-              minHeight: '52px',
-              padding: '6px 4px',
-              borderBottom: '1px solid rgba(255,255,255,0.12)',
-              textDecoration: 'none',
-              color: '#F5ECEE',
-            }}
-          >
-            <span
+              <span
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: 'rgba(201,71,90,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 'none',
+                }}
+              >
+                <Icon name="folder" size={19} />
+              </span>
+              <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>Onboarding Documents</span>
+              <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
+            </Link>
+          </CareerStep>
+          <CareerStep slug="joining">
+            <Link
+              to="/careers/joining"
               style={{
-                width: '38px',
-                height: '38px',
-                borderRadius: '10px',
-                background: 'rgba(201,71,90,0.14)',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-                flex: 'none',
+                gap: '14px',
+                minHeight: '52px',
+                padding: '6px 4px',
+                borderBottom: '1px solid rgba(255,255,255,0.12)',
+                textDecoration: 'none',
+                color: '#F5ECEE',
               }}
             >
-              <Icon name="key" size={19} />
-            </span>
-            <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>{'Joining & System Access'}</span>
-            <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
-          </Link>
+              <span
+                style={{
+                  width: '38px',
+                  height: '38px',
+                  borderRadius: '10px',
+                  background: 'rgba(201,71,90,0.14)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flex: 'none',
+                }}
+              >
+                <Icon name="key" size={19} />
+              </span>
+              <span style={{ flex: '1', fontSize: '15px', fontWeight: '700' }}>{'Joining & System Access'}</span>
+              <span style={{ color: '#9C878B', fontSize: '18px' }}>›</span>
+            </Link>
+          </CareerStep>
           <div style={{ display: 'flex', gap: '10px', marginTop: '18px' }}>
             <Link
               to="/logout"

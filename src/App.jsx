@@ -13,6 +13,7 @@ import { portals } from './routes.js';
 import { useIsMobile } from './lib/useIsMobile.js';
 import { canOpen, isStaff, roles, safeReturnPath, signOut, startPage, useAuth, useSession } from './lib/auth.js';
 import { usePresenceConnection } from './lib/presence.js';
+import { CareerStepsProvider, useCareerPage } from './lib/careerSteps.jsx';
 
 const files = import.meta.glob('./pages/**/*.jsx');
 const load = (folder, page, layout) => {
@@ -101,12 +102,16 @@ function PortalScreen({ screen }) {
   const session = useSession();
   const isMobile = useIsMobile();
   const { pathname, search } = useLocation();
-  const { title, portal, mobileOnly, Live } = screen;
+  const { title, portal, slug, mobileOnly, Live } = screen;
   const allowed = canOpen(session, portal);
+  const step = useCareerPage(portal === 'careers' && allowed ? slug : null);
   useTitle(allowed ? `${title} · Zebrold IHL` : 'Zebrold IHL portal');
 
   if (!session) return <Navigate to={signInFor(portal)} replace state={{ from: pathname + search }} />;
   if (!allowed) return <NoAccess session={session} portal={portal} />;
+  // A Careers page for a later hiring step opens once one of the candidate's applications gets there.
+  if (step === 'wait') return <Splash />;
+  if (step === 'closed') return <Navigate to="/careers/status" replace />;
   // The phone "All sections" menu has no desktop counterpart: the sidebar does that job there.
   if (!isMobile && mobileOnly) {
     const start = portals[portal].pages.find(({ slug }) => slug !== 'menu');
@@ -217,34 +222,36 @@ export default function App() {
 
   return (
     <Suspense fallback={<Splash />}>
-      <Routes>
-        <Route path="/" element={<AuthScreen><StaffSignIn /></AuthScreen>} />
-        <Route path="/careers/login" element={<AuthScreen><CareersAuth view="signin" /></AuthScreen>} />
-        <Route path="/careers/register" element={<AuthScreen><CareersAuth view="register" /></AuthScreen>} />
-        <Route path="/activate" element={<AuthScreen><Activate /></AuthScreen>} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/careers/reset-password" element={<ResetPassword careers />} />
-        <Route path="/legal/terms" element={<Terms />} />
-        <Route path="/legal/security" element={<Security />} />
-        <Route path="/register" element={<Navigate to="/careers/register" replace />} />
-        <Route path="/logout" element={<SignOut />} />
-        <Route path="/login" element={<Navigate to="/" replace />} />
-        <Route path="/chat" element={<ChatScreen />} />
-        <Route path="/employee/chat" element={<ToChat />} />
-        <Route path="/manager/chat" element={<ToChat />} />
-        {portalScreens.map((screen) => (
-          <Route key={screen.path} path={screen.path} element={<PortalScreen key={screen.path} screen={screen} />} />
-        ))}
-        {Object.keys(portals).flatMap((portal) =>
-          portal === 'careers'
-            ? [<Route key={portal} path="/careers" element={<Navigate to="/careers/login" replace />} />]
-            : [
-                <Route key={portal} path={`/${portal}`} element={<Navigate to="/" replace />} />,
-                <Route key={`${portal}-login`} path={`/${portal}/login`} element={<Navigate to="/" replace />} />,
-              ],
-        )}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <CareerStepsProvider>
+        <Routes>
+          <Route path="/" element={<AuthScreen><StaffSignIn /></AuthScreen>} />
+          <Route path="/careers/login" element={<AuthScreen><CareersAuth view="signin" /></AuthScreen>} />
+          <Route path="/careers/register" element={<AuthScreen><CareersAuth view="register" /></AuthScreen>} />
+          <Route path="/activate" element={<AuthScreen><Activate /></AuthScreen>} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/careers/reset-password" element={<ResetPassword careers />} />
+          <Route path="/legal/terms" element={<Terms />} />
+          <Route path="/legal/security" element={<Security />} />
+          <Route path="/register" element={<Navigate to="/careers/register" replace />} />
+          <Route path="/logout" element={<SignOut />} />
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route path="/chat" element={<ChatScreen />} />
+          <Route path="/employee/chat" element={<ToChat />} />
+          <Route path="/manager/chat" element={<ToChat />} />
+          {portalScreens.map((screen) => (
+            <Route key={screen.path} path={screen.path} element={<PortalScreen key={screen.path} screen={screen} />} />
+          ))}
+          {Object.keys(portals).flatMap((portal) =>
+            portal === 'careers'
+              ? [<Route key={portal} path="/careers" element={<Navigate to="/careers/login" replace />} />]
+              : [
+                  <Route key={portal} path={`/${portal}`} element={<Navigate to="/" replace />} />,
+                  <Route key={`${portal}-login`} path={`/${portal}/login`} element={<Navigate to="/" replace />} />,
+                ],
+          )}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </CareerStepsProvider>
     </Suspense>
   );
 }

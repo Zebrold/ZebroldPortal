@@ -131,7 +131,7 @@ export default function Chat({ portal, active = 'Chat' }) {
             display: 'grid',
             gridTemplateColumns: 'minmax(220px, 280px) minmax(0, 1fr)',
             gap: '16px',
-            height: 'calc(100vh - 190px)',
+            height: 'calc(100dvh - 226px)', // fills the page under the top bar, title and note without scrolling
             minHeight: '480px',
           }}
         >

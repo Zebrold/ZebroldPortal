@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Icon from '../Icon.jsx';
 import { MeInitials, MeName, MeTitle } from '../live/Me.jsx';
 import { PageFinder } from '../live/PageFinder.jsx';
+import { CareerStep } from '../../lib/careerSteps.jsx';
 import { media } from '../../assets/media.js';
 
 const railLinkActive = {
@@ -139,7 +140,7 @@ const tabLink = {
 
 export function TopBar() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '8px 16px 8px 96px', color: '#F3E3E6' }}>
+    <div className="shell-top" style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '8px 16px 8px 96px', color: '#F3E3E6' }}>
       <Link to="/careers/profile" aria-label="Back" style={{ display: 'flex', padding: '4px' }}>
         <Icon name="arrow-left" />
       </Link>
@@ -198,7 +199,7 @@ export function TopBar() {
 
 export function Rail({ active }) {
   return (
-    <nav
+    <nav className="shell-rail"
       aria-label="Workspace"
       style={{
         width: '84px',
@@ -241,30 +242,36 @@ export function Rail({ active }) {
         </span>
         Apply
       </Link>
-      <Link to="/careers/test-room" style={active === 'Assess' ? railLinkActive : railLink}>
-        <span style={active === 'Assess' ? railTileActive : railTile}>
-          <Icon name="clipboard-check" />
-        </span>
-        Test
-      </Link>
+      <CareerStep slug="test-room">
+        <Link to="/careers/test-room" style={active === 'Assess' ? railLinkActive : railLink}>
+          <span style={active === 'Assess' ? railTileActive : railTile}>
+            <Icon name="clipboard-check" />
+          </span>
+          Test
+        </Link>
+      </CareerStep>
       <Link to="/careers/status" style={active === 'Track' ? railLinkActive : railLink}>
         <span style={active === 'Track' ? railTileActive : railTile}>
           <Icon name="list" />
         </span>
         Status
       </Link>
-      <Link to="/careers/offer" style={active === 'Offers' ? railLinkActive : railLink}>
-        <span style={active === 'Offers' ? railTileActive : railTile}>
-          <Icon name="award" />
-        </span>
-        Offer
-      </Link>
-      <Link to="/careers/joining" style={active === 'Credentials' ? railLinkActive : railLink}>
-        <span style={active === 'Credentials' ? railTileActive : railTile}>
-          <Icon name="key" />
-        </span>
-        ID
-      </Link>
+      <CareerStep slug="offer">
+        <Link to="/careers/offer" style={active === 'Offers' ? railLinkActive : railLink}>
+          <span style={active === 'Offers' ? railTileActive : railTile}>
+            <Icon name="award" />
+          </span>
+          Offer
+        </Link>
+      </CareerStep>
+      <CareerStep slug="joining">
+        <Link to="/careers/joining" style={active === 'Credentials' ? railLinkActive : railLink}>
+          <span style={active === 'Credentials' ? railTileActive : railTile}>
+            <Icon name="key" />
+          </span>
+          ID
+        </Link>
+      </CareerStep>
       <span style={{ flex: '1' }} />
       <Link
         to="/careers/apply"
@@ -347,7 +354,7 @@ export function Rail({ active }) {
 
 export function Sidebar({ active }) {
   return (
-    <aside
+    <aside className="shell-side"
       style={{
         width: '300px',
         flex: 'none',
@@ -467,34 +474,46 @@ export function Sidebar({ active }) {
         <Icon name="share" size={17} />
         <span style={sideSpan}>Apply</span>
       </Link>
-      <Link to="/careers/test-room" style={active === 'Assess' ? sideLinkActive : sideLink}>
-        <Icon name="clipboard-check" size={17} />
-        <span style={sideSpan}>Test Room</span>
-      </Link>
+      <CareerStep slug="test-room">
+        <Link to="/careers/test-room" style={active === 'Assess' ? sideLinkActive : sideLink}>
+          <Icon name="clipboard-check" size={17} />
+          <span style={sideSpan}>Test Room</span>
+        </Link>
+      </CareerStep>
       <Link to="/careers/status" style={active === 'Track' ? sideLinkActive : sideLink}>
         <Icon name="trend" size={17} />
         <span style={sideSpan}>Application Status</span>
       </Link>
-      <Link to="/careers/reviews" style={active === 'Reviews' ? sideLinkActive : sideLink}>
-        <Icon name="chat" size={17} />
-        <span style={sideSpan}>Reviews</span>
-      </Link>
-      <Link to="/careers/certifications" style={active === 'Certifications' ? sideLinkActive : sideLink}>
-        <Icon name="award" size={17} />
-        <span style={sideSpan}>Certifications</span>
-      </Link>
-      <Link to="/careers/offer" style={active === 'Offers' ? sideLinkActive : sideLink}>
-        <Icon name="file" size={17} />
-        <span style={sideSpan}>{'Offer & Joining Agreements'}</span>
-      </Link>
-      <Link to="/careers/documents" style={active === 'Docs' ? sideLinkActive : sideLink}>
-        <Icon name="folder" size={17} />
-        <span style={sideSpan}>Onboarding Documents</span>
-      </Link>
-      <Link to="/careers/joining" style={active === 'Credentials' ? sideLinkActive : sideLink}>
-        <Icon name="key" size={17} />
-        <span style={sideSpan}>{'Joining & System Access'}</span>
-      </Link>
+      <CareerStep slug="reviews">
+        <Link to="/careers/reviews" style={active === 'Reviews' ? sideLinkActive : sideLink}>
+          <Icon name="chat" size={17} />
+          <span style={sideSpan}>Reviews</span>
+        </Link>
+      </CareerStep>
+      <CareerStep slug="certifications">
+        <Link to="/careers/certifications" style={active === 'Certifications' ? sideLinkActive : sideLink}>
+          <Icon name="award" size={17} />
+          <span style={sideSpan}>Certifications</span>
+        </Link>
+      </CareerStep>
+      <CareerStep slug="offer">
+        <Link to="/careers/offer" style={active === 'Offers' ? sideLinkActive : sideLink}>
+          <Icon name="file" size={17} />
+          <span style={sideSpan}>{'Offer & Joining Agreements'}</span>
+        </Link>
+      </CareerStep>
+      <CareerStep slug="documents">
+        <Link to="/careers/documents" style={active === 'Docs' ? sideLinkActive : sideLink}>
+          <Icon name="folder" size={17} />
+          <span style={sideSpan}>Onboarding Documents</span>
+        </Link>
+      </CareerStep>
+      <CareerStep slug="joining">
+        <Link to="/careers/joining" style={active === 'Credentials' ? sideLinkActive : sideLink}>
+          <Icon name="key" size={17} />
+          <span style={sideSpan}>{'Joining & System Access'}</span>
+        </Link>
+      </CareerStep>
       <div>
         <div style={sideDiv}>Quick links</div>
         <a href="https://meet.google.com/new" target="_blank" rel="noopener" style={sideExternalLink}>
@@ -620,22 +639,26 @@ export function TabBar({ active }) {
           <Icon name="list" color={active === 'Track' ? undefined : 'rgba(255,255,255,0.78)'} />
           <span>Status</span>
         </Link>
-        <Link
-          to="/careers/test-room"
-          style={active === 'Assess' ? tabLinkActive : tabLink}
-          aria-current={active === 'Assess' ? 'page' : undefined}
-        >
-          <Icon name="clipboard-check" color={active === 'Assess' ? undefined : 'rgba(255,255,255,0.78)'} />
-          <span>Test</span>
-        </Link>
-        <Link
-          to="/careers/offer"
-          style={active === 'Offers' ? tabLinkActive : tabLink}
-          aria-current={active === 'Offers' ? 'page' : undefined}
-        >
-          <Icon name="award" color={active === 'Offers' ? undefined : 'rgba(255,255,255,0.78)'} />
-          <span>Offer</span>
-        </Link>
+        <CareerStep slug="test-room">
+          <Link
+            to="/careers/test-room"
+            style={active === 'Assess' ? tabLinkActive : tabLink}
+            aria-current={active === 'Assess' ? 'page' : undefined}
+          >
+            <Icon name="clipboard-check" color={active === 'Assess' ? undefined : 'rgba(255,255,255,0.78)'} />
+            <span>Test</span>
+          </Link>
+        </CareerStep>
+        <CareerStep slug="offer">
+          <Link
+            to="/careers/offer"
+            style={active === 'Offers' ? tabLinkActive : tabLink}
+            aria-current={active === 'Offers' ? 'page' : undefined}
+          >
+            <Icon name="award" color={active === 'Offers' ? undefined : 'rgba(255,255,255,0.78)'} />
+            <span>Offer</span>
+          </Link>
+        </CareerStep>
         <Link
           to="/careers/menu"
           aria-current={['Assess', 'Jobs', 'Offers', 'Track'].includes(active) ? undefined : 'page'}

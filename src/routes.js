@@ -1,9 +1,12 @@
 // Every portal page. Each entry has a desktop and a phone layout in src/pages/<portal>/<page>.{desktop,mobile}.jsx
 // `style` picks the element defaults in styles/global.css. Who may open each portal is set in lib/auth.js;
-// everyone signs in on the one sign-in page at /.
+// staff sign in at /, candidates at /careers/login.
 //
 // `live` names a page in src/live/ that shows real data from the database instead of the design's sample
 // content (with `props` passed to it). Pages without `live` still show the design and carry a "sample data" note.
+//
+// `after` (Careers only) hides a page until one of the candidate's applications reaches that hiring stage; see
+// lib/careerSteps.jsx.
 export const portals = {
   executive: {
     name: 'Executive',
@@ -73,13 +76,13 @@ export const portals = {
       { slug: 'jobs', page: 'Jobs', title: 'Open Roles', live: 'CareersJobs' },
       { slug: 'profile', page: 'Profile', title: 'My Profile', live: 'Account' },
       { slug: 'apply', page: 'Apply', title: 'Apply', live: 'CareersJobs', props: { applyMode: true } },
-      { slug: 'test-room', page: 'Assess', title: 'Test Room', live: 'TestRoom' },
+      { slug: 'test-room', page: 'Assess', title: 'Test Room', live: 'TestRoom', after: 'test_released' },
       { slug: 'status', page: 'Track', title: 'Application Status', live: 'MyApplications' },
-      { slug: 'reviews', page: 'Reviews', title: 'Reviews' },
-      { slug: 'certifications', page: 'Certifications', title: 'Certifications and Joining Checklist' },
-      { slug: 'offer', page: 'Offers', title: 'Offer and Joining Agreements', live: 'MyApplications', props: { view: 'offer' } },
-      { slug: 'documents', page: 'Docs', title: 'Onboarding Documents', live: 'Documents' },
-      { slug: 'joining', page: 'Credentials', title: 'Joining and System Access', live: 'Joining' },
+      { slug: 'reviews', page: 'Reviews', title: 'Reviews', after: 'reviewed' },
+      { slug: 'certifications', page: 'Certifications', title: 'Certifications and Joining Checklist', after: 'offer_accepted' },
+      { slug: 'offer', page: 'Offers', title: 'Offer and Joining Agreements', live: 'MyApplications', props: { view: 'offer' }, after: 'offer_sent' },
+      { slug: 'documents', page: 'Docs', title: 'Onboarding Documents', live: 'Documents', after: 'offer_accepted' },
+      { slug: 'joining', page: 'Credentials', title: 'Joining and System Access', live: 'Joining', after: 'offer_accepted' },
     ],
   },
   hr: {

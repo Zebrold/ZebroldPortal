@@ -193,3 +193,58 @@ body {
   font: 13px/1.4 Lato, system-ui, sans-serif;
   text-align: center;
 }
+
+/* Desktop portal pages: the top bar, the icon rail and the menu stay where they are, and only the page on the
+   right scrolls. Every portal frame is built the same way (components/shell and PortalFrame):
+   page > top bar + row > rail + menu + page content. */
+@media (min-width: 960px) {
+  :has(> .shell-top) {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0 !important;
+    overflow: hidden;
+  }
+  .sample-note {
+    height: 32px;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sample-note + * > :has(> .shell-top) {
+    height: calc(100vh - 32px);
+    height: calc(100dvh - 32px);
+  }
+  .shell-top {
+    flex: none;
+  }
+  .shell-top + div {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  .shell-rail,
+  .shell-side {
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* On a short screen the rail and menu scroll by themselves instead of squeezing their items. */
+  .shell-rail > *,
+  .shell-side > * {
+    flex-shrink: 0;
+  }
+  .shell-rail {
+    scrollbar-width: none;
+  }
+  .shell-side {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  .shell-side + div {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  }
+}

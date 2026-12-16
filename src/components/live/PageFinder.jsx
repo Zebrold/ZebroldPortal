@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { portals } from '../../routes.js';
+import { useCareerSteps } from '../../lib/careerSteps.jsx';
 import { colors } from './ui.jsx';
 
 export function PageFinder({ portal, label, placeholder, style }) {
@@ -9,14 +10,15 @@ export function PageFinder({ portal, label, placeholder, style }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [pick, setPick] = useState(0);
+  const { shows } = useCareerSteps();
 
   const pages = useMemo(() => {
     const list = portals[portal].pages
-      .filter((p) => p.slug !== 'menu')
+      .filter((p) => p.slug !== 'menu' && (portal !== 'careers' || shows(p.slug)))
       .map((p) => ({ title: p.title, to: `/${portal}/${p.slug}` }));
     if (portal !== 'careers') list.push({ title: 'Team chat', to: '/chat' });
     return list;
-  }, [portal]);
+  }, [portal, shows]);
 
   const q = query.trim().toLowerCase();
   const matches = q

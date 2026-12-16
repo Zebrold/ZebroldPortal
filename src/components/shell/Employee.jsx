@@ -193,7 +193,7 @@ const tabLink = {
 
 export function TopBar() {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '8px 16px 8px 96px', color: '#F3E3E6' }}>
+    <div className="shell-top" style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '8px 16px 8px 96px', color: '#F3E3E6' }}>
       <Link to="/employee/dashboard" aria-label="Back" style={{ display: 'flex', padding: '4px' }}>
         <Icon name="arrow-left" />
       </Link>
@@ -255,7 +255,7 @@ export function TopBar() {
 
 export function Rail({ active, v }) {
   return (
-    <nav
+    <nav className="shell-rail"
       aria-label="Workspace"
       style={{
         width: '84px',
@@ -420,7 +420,7 @@ export function Rail({ active, v }) {
 
 export function Sidebar({ active, v, showPresence = true }) {
   return (
-    <aside
+    <aside className="shell-side"
       style={{
         width: '300px',
         flex: 'none',
