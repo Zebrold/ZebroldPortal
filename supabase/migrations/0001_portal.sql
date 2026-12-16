@@ -782,6 +782,51 @@ revoke insert, update, delete on public.job_tests, public.application_reviews fr
 grant execute on all functions in schema public to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 
+-- ───────────────────────────── Sign-in with a Zebrold ID ─────────────────────────────
+
+-- Staff may type their Employee ID (for example ZB-00012) instead of their work email on the sign-in page. The
+-- page asks this function for the email behind the ID, then signs in with that email as usual. It answers only
+-- when the password is right as well, so it cannot be used to collect staff emails, and it stops answering for an
+-- ID after 5 wrong passwords in 15 minutes (and for every ID after 50 in 15 minutes).
+create table if not exists public.sign_in_failures (
+  login_id text not null,
+  failed_at timestamptz not null default now()
+);
+create index if not exists sign_in_failures_recent on public.sign_in_failures (login_id, failed_at);
+alter table public.sign_in_failures enable row level security;
+revoke all on public.sign_in_failures from anon, authenticated;
+
+create or replace function public.email_for_employee_id(login_id text, login_password text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  wanted text := regexp_replace(upper(coalesce(login_id, '')), '[^A-Z0-9]', '', 'g');
+  found_email text;
+  hash text;
+begin
+  if wanted = '' or coalesce(login_password, '') = '' then return null; end if;
+  delete from public.sign_in_failures f where f.failed_at < now() - interval '1 day';
+  if (select count(*) from public.sign_in_failures f where f.failed_at > now() - interval '15 minutes') >= 50 then
+    raise exception 'Signing in with a Zebrold ID is paused for a few minutes. Use your work email instead.';
+  end if;
+  if (select count(*) from public.sign_in_failures f
+      where f.login_id = wanted and f.failed_at > now() - interval '15 minutes') >= 5 then
+    raise exception 'Too many wrong passwords for this Zebrold ID. Wait 15 minutes, or sign in with your work email.';
+  end if;
+  select u.email, u.encrypted_password into found_email, hash
+    from public.profiles p join auth.users u on u.id = p.id
+    where regexp_replace(upper(p.employee_id), '[^A-Z0-9]', '', 'g') = wanted
+      and p.active and p.role <> 'candidate' and u.email_confirmed_at is not null;
+  if hash is not null and hash = extensions.crypt(login_password, hash) then
+    return found_email;
+  end if;
+  -- Take as long for an unknown ID as for a wrong password, so the answer time does not reveal which IDs exist.
+  if hash is null then perform extensions.crypt(login_password, extensions.gen_salt('bf', 10)); end if;
+  insert into public.sign_in_failures (login_id) values (wanted);
+  return null;
+end $$;
+revoke all on function public.email_for_employee_id(text, text) from public;
+grant execute on function public.email_for_employee_id(text, text) to anon, authenticated;
+
 -- ───────────────────────────── Realtime ─────────────────────────────
 
 do $$

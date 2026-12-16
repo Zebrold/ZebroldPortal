@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Link,
   Navigate,
@@ -34,17 +34,16 @@ const live = (name) => {
   return (liveCache[name] ??= lazy(file));
 };
 const Chat = live('Chat');
-const Activate = lazy(() => import('./live/AuthPages.jsx').then((m) => ({ default: m.Activate })));
-const ResetPassword = lazy(() => import('./live/AuthPages.jsx').then((m) => ({ default: m.ResetPassword })));
+// The sign-in pages (src/auth): staff at /, candidates at /careers/login.
+const StaffSignIn = lazy(() => import('./auth/StaffSignIn.jsx'));
+const CareersAuth = lazy(() => import('./auth/CareersAuth.jsx'));
+const Activate = lazy(() => import('./auth/AuthPages.jsx').then((m) => ({ default: m.Activate })));
+const ResetPassword = lazy(() => import('./auth/AuthPages.jsx').then((m) => ({ default: m.ResetPassword })));
+const Terms = lazy(() => import('./auth/Legal.jsx').then((m) => ({ default: m.Terms })));
+const Security = lazy(() => import('./auth/Legal.jsx').then((m) => ({ default: m.Security })));
 
-const signInScreen = withLayouts(
-  { page: 'SignIn', title: 'Sign in', style: { desktop: 'login', mobile: 'app' } },
-  'auth',
-);
-const registerScreen = withLayouts(
-  { page: 'Register', title: 'Create a candidate account', style: { desktop: 'register', mobile: 'app' } },
-  'auth',
-);
+// Where someone who is not signed in goes: candidates' pages to the Careers sign-in, the rest to the staff one.
+const signInFor = (portal) => (portal === 'careers' ? '/careers/login' : '/');
 const portalScreens = Object.entries(portals).flatMap(([portal, { pages }]) =>
   pages.map((page) => ({
     ...(page.live ? page : withLayouts(page, portal)),
@@ -85,17 +84,16 @@ function SampleNote() {
   );
 }
 
-// The sign-in and create-account pages. Anyone already signed in goes on to their own portal: to the page
-// they first asked for if their role may open it, otherwise to their portal's start page.
-function AuthScreen({ screen, children }) {
+// The sign-in, create-account and activation pages. Anyone already signed in goes on to their own portal: to
+// the page they first asked for if their role may open it, otherwise to their portal's start page.
+function AuthScreen({ children }) {
   const session = useSession();
   const { state } = useLocation();
-  useTitle(`${screen.title} · Zebrold IHL`);
   if (session) {
     const wanted = safeReturnPath(state?.from);
     return <Navigate to={wanted && canOpen(session, portalOf(wanted)) ? wanted : startPage(session)} replace />;
   }
-  return children || <Layout screen={screen} />;
+  return children;
 }
 
 // Every portal page: open only to a signed-in account whose role includes this portal.
@@ -107,7 +105,7 @@ function PortalScreen({ screen }) {
   const allowed = canOpen(session, portal);
   useTitle(allowed ? `${title} · Zebrold IHL` : 'Zebrold IHL portal');
 
-  if (!session) return <Navigate to="/" replace state={{ from: pathname + search }} />;
+  if (!session) return <Navigate to={signInFor(portal)} replace state={{ from: pathname + search }} />;
   if (!allowed) return <NoAccess session={session} portal={portal} />;
   // The phone "All sections" menu has no desktop counterpart: the sidebar does that job there.
   if (!isMobile && mobileOnly) {
@@ -165,16 +163,19 @@ function NoAccess({ session, portal }) {
   );
 }
 
-// /logout ends the session and returns to the sign-in page; ?next= is where to go after signing in again.
+// /logout ends the session and returns to the sign-in page (candidates to the Careers one); ?next= is where to go
+// after signing in again.
 function SignOut() {
   const session = useSession();
   const [params] = useSearchParams();
+  const [wasCandidate] = useState(() => session?.role === 'candidate');
   useEffect(() => {
     signOut();
   }, []);
   if (session) return null;
   const next = safeReturnPath(params.get('next'));
-  return <Navigate to="/" replace state={next ? { from: next } : null} />;
+  const careers = next ? portalOf(next) === 'careers' : wasCandidate;
+  return <Navigate to={careers ? '/careers/login' : '/'} replace state={next ? { from: next } : null} />;
 }
 
 function NotFound() {
@@ -212,22 +213,20 @@ export default function App() {
   }, [pathname, navigationType]);
 
   // Wait until any saved session is restored, so a signed-in person is not sent to the sign-in page first.
-  if (status === 'loading' && pathname !== '/reset-password') return <Splash />;
+  if (status === 'loading' && !pathname.endsWith('/reset-password')) return <Splash />;
 
   return (
     <Suspense fallback={<Splash />}>
       <Routes>
-        <Route path="/" element={<AuthScreen screen={signInScreen} />} />
-        <Route path="/register" element={<AuthScreen screen={registerScreen} />} />
-        <Route
-          path="/activate"
-          element={
-            <AuthScreen screen={{ title: 'Activate your staff account' }}>
-              <Activate />
-            </AuthScreen>
-          }
-        />
+        <Route path="/" element={<AuthScreen><StaffSignIn /></AuthScreen>} />
+        <Route path="/careers/login" element={<AuthScreen><CareersAuth view="signin" /></AuthScreen>} />
+        <Route path="/careers/register" element={<AuthScreen><CareersAuth view="register" /></AuthScreen>} />
+        <Route path="/activate" element={<AuthScreen><Activate /></AuthScreen>} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/careers/reset-password" element={<ResetPassword careers />} />
+        <Route path="/legal/terms" element={<Terms />} />
+        <Route path="/legal/security" element={<Security />} />
+        <Route path="/register" element={<Navigate to="/careers/register" replace />} />
         <Route path="/logout" element={<SignOut />} />
         <Route path="/login" element={<Navigate to="/" replace />} />
         <Route path="/chat" element={<ChatScreen />} />
@@ -236,10 +235,14 @@ export default function App() {
         {portalScreens.map((screen) => (
           <Route key={screen.path} path={screen.path} element={<PortalScreen key={screen.path} screen={screen} />} />
         ))}
-        {Object.keys(portals).flatMap((portal) => [
-          <Route key={portal} path={`/${portal}`} element={<Navigate to="/" replace />} />,
-          <Route key={`${portal}-login`} path={`/${portal}/login`} element={<Navigate to="/" replace />} />,
-        ])}
+        {Object.keys(portals).flatMap((portal) =>
+          portal === 'careers'
+            ? [<Route key={portal} path="/careers" element={<Navigate to="/careers/login" replace />} />]
+            : [
+                <Route key={portal} path={`/${portal}`} element={<Navigate to="/" replace />} />,
+                <Route key={`${portal}-login`} path={`/${portal}/login`} element={<Navigate to="/" replace />} />,
+              ],
+        )}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>

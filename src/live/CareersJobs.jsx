@@ -7,6 +7,7 @@ import { Button, Card, buttonStyle, Dialog, Empty, Field, Input, Loading, Messag
 import { useSession } from '../lib/auth.js';
 import { must, refreshAll, useLive } from '../lib/live.js';
 import { friendlyError, supabase } from '../lib/supabase.js';
+import { profileSummary } from '../lib/education.js';
 import { stageName, stageTone } from './hiring.js';
 
 async function loadOpenRoles() {
@@ -156,8 +157,7 @@ function ApplyDialog({ job, application, onClose }) {
           <strong>{me?.name}</strong> · {me?.email}
           {me?.phone ? ` · ${me.phone}` : ''}
           <div style={{ color: colors.muted, fontSize: '13px', marginTop: '2px' }}>
-            {[profile.who, profile.college, profile.course, profile.year && `graduating ${profile.year}`, profile.experience, profile.company, profile.role].filter(Boolean).join(' · ') ||
-              'No education or work details yet.'}
+            {profileSummary(profile) || 'No education or work details yet.'}
           </div>
         </div>
         <Link to="/careers/profile" style={{ color: colors.pink, fontWeight: '700', fontSize: '13px' }}>

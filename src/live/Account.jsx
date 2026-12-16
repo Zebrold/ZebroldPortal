@@ -7,9 +7,48 @@ import { Avatar, Button, Card, Field, Grid, Input, Message, Row, Select, colors,
 import { roles, useSession } from '../lib/auth.js';
 import { must, useLive, write } from '../lib/live.js';
 import { friendlyError, supabase } from '../lib/supabase.js';
+import {
+  NOT_LISTED,
+  branches,
+  colleges,
+  degrees,
+  experiences,
+  graduationYears,
+  isStudentLike,
+  needsCollegeName,
+  noticePeriods,
+  withSummary,
+} from '../lib/education.js';
 
-const whoOptions = ['Student', 'Fresher', 'Experienced'];
-const experienceOptions = ['Under 1 year', '1–3 years', '3–5 years', '5–10 years', '10+ years'];
+const whoOptions = [
+  ['Student', 'Student'],
+  ['Fresher', 'Fresh graduate'],
+  ['Experienced', 'Working professional'],
+];
+const collegeChoices = [...colleges, { group: 'Not in the list', items: [NOT_LISTED] }];
+
+// <option>s for a plain list or for [{ group, items }], keeping a saved value that is no longer in the list.
+function Options({ list, value }) {
+  const groups = typeof list[0] === 'string' ? [{ items: list }] : list;
+  const known = groups.some(({ items }) => items.includes(value));
+  return (
+    <>
+      <option value="">Choose…</option>
+      {value && !known ? <option value={value}>{value}</option> : null}
+      {groups.map(({ group, items }) =>
+        group ? (
+          <optgroup key={group} label={group}>
+            {items.map((x) => (
+              <option key={x}>{x}</option>
+            ))}
+          </optgroup>
+        ) : (
+          items.map((x) => <option key={x}>{x}</option>)
+        ),
+      )}
+    </>
+  );
+}
 
 export default function Account({ portal, active, title }) {
   const me = useSession();
@@ -62,17 +101,23 @@ function Details({ me, candidate }) {
     setSaved(false);
     setF({ ...f, [k]: e.target.value });
   };
-  const student = f.who === 'Student' || f.who === 'Fresher';
+  const student = isStudentLike(f.who);
   const save = () =>
     action.run(async () => {
       if (f.name.trim().length < 2) throw new Error('Enter your full name.');
       if (f.phone && f.phone.replace(/\D/g, '').length < 10) throw new Error('Enter a 10-digit mobile number, or leave it empty.');
-      const patch = { full_name: f.name.trim(), phone: f.phone.trim() || null };
+      if (candidate && student && f.university && needsCollegeName(f.university) && !(f.collegeName || '').trim()) {
+        throw new Error('Type the name of your college.');
+      }
+      const patch = { full_name: f.name.trim(), phone: (f.phone || '').trim() || null };
       if (candidate) {
-        patch.candidate_profile = Object.fromEntries(
-          Object.entries(f)
-            .filter(([k]) => k !== 'name' && k !== 'phone')
-            .map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]),
+        patch.candidate_profile = withSummary(
+          Object.fromEntries(
+            Object.entries(f)
+              .filter(([k]) => k !== 'name' && k !== 'phone')
+              .map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v])
+              .filter(([, v]) => v !== ''),
+          ),
         );
       }
       await write(supabase.from('profiles').update(patch).eq('id', me.id));
@@ -101,21 +146,43 @@ function Details({ me, candidate }) {
             <Field label="I am">
               <Select value={f.who || ''} onChange={set('who')}>
                 <option value="">Choose…</option>
-                {whoOptions.map((w) => (
-                  <option key={w}>{w}</option>
+                {whoOptions.map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
                 ))}
               </Select>
             </Field>
             {student ? (
               <>
-                <Field label="College">
-                  <Input value={f.college || ''} onChange={set('college')} />
+                <Field label="College or university">
+                  <Select value={f.university || ''} onChange={set('university')}>
+                    <Options list={collegeChoices} value={f.university} />
+                  </Select>
                 </Field>
-                <Field label="Course and branch">
-                  <Input value={f.course || ''} onChange={set('course')} />
+                <Field label={needsCollegeName(f.university) ? 'College name' : 'College name (optional)'}>
+                  <Input value={f.collegeName || ''} onChange={set('collegeName')} autoComplete="organization" />
+                </Field>
+                <Field label="Degree or course">
+                  <Select value={f.degree || ''} onChange={set('degree')}>
+                    <Options list={degrees} value={f.degree} />
+                  </Select>
+                </Field>
+                <Field label="Branch or specialisation">
+                  <Select value={f.branch || ''} onChange={set('branch')}>
+                    <Options list={branches} value={f.branch} />
+                  </Select>
                 </Field>
                 <Field label={f.who === 'Fresher' ? 'Year you graduated' : 'Year you will graduate'}>
-                  <Input value={f.year || ''} onChange={set('year')} inputMode="numeric" maxLength={4} />
+                  <Select value={f.year || ''} onChange={set('year')}>
+                    <Options list={graduationYears(f.who)} value={f.year} />
+                  </Select>
+                </Field>
+                <Field label="CGPA or percentage (optional)">
+                  <Input value={f.cgpa || ''} onChange={set('cgpa')} placeholder="For example: 8.2 CGPA or 76%" />
+                </Field>
+                <Field label="Roll or registration number (optional)">
+                  <Input value={f.roll || ''} onChange={set('roll')} />
                 </Field>
               </>
             ) : null}
@@ -123,10 +190,7 @@ function Details({ me, candidate }) {
               <>
                 <Field label="Total work experience">
                   <Select value={f.experience || ''} onChange={set('experience')}>
-                    <option value="">Choose…</option>
-                    {experienceOptions.map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
+                    <Options list={experiences} value={f.experience} />
                   </Select>
                 </Field>
                 <Field label="Current or last company">
@@ -135,8 +199,26 @@ function Details({ me, candidate }) {
                 <Field label="Your role there">
                   <Input value={f.role || ''} onChange={set('role')} />
                 </Field>
+                <Field label="Notice period (optional)">
+                  <Select value={f.notice || ''} onChange={set('notice')}>
+                    <Options list={noticePeriods} value={f.notice} />
+                  </Select>
+                </Field>
+                <Field label="Highest qualification (optional)">
+                  <Select value={f.degree || ''} onChange={set('degree')}>
+                    <Options list={degrees} value={f.degree} />
+                  </Select>
+                </Field>
+                <Field label="Branch or specialisation (optional)">
+                  <Select value={f.branch || ''} onChange={set('branch')}>
+                    <Options list={branches} value={f.branch} />
+                  </Select>
+                </Field>
               </>
             ) : null}
+            <Field label="Current city (optional)">
+              <Input value={f.city || ''} onChange={set('city')} autoComplete="address-level2" />
+            </Field>
             <Field label="LinkedIn or portfolio link (optional)">
               <Input value={f.link || ''} onChange={set('link')} inputMode="url" placeholder="https://" />
             </Field>

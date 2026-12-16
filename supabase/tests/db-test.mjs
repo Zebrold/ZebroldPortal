@@ -293,6 +293,28 @@ await fails('signed-out visitors read nothing', null, 'select * from public.prof
 await fails('signed-out visitors call nothing', null, 'select public.clock_in()', [], /permission denied/);
 await fails('signed-out visitors cannot list jobs', null, 'select * from public.jobs', [], /permission denied/);
 
+// ── Sign-in with a Zebrold ID ──
+await admin(`update auth.users set encrypted_password = extensions.crypt('Right#Pass1', extensions.gen_salt('bf', 4)) where id = any($1)`, [[ceo.id, mgr.id, emp.id]]);
+const byId = async (id, pw) => (await q(null, 'select public.email_for_employee_id($1, $2) as email', [id, pw]))[0].email;
+ok('a Zebrold ID and the right password give the work email', (await byId('ZB-00001', 'Right#Pass1')) === ceo.email);
+ok('the ID may be typed loosely (case, spaces, no dash)', (await byId(' zb00001 ', 'Right#Pass1')) === ceo.email);
+ok('a wrong password gives nothing', (await byId('ZB-00010', 'Wrong#Pass1')) === null);
+ok('an unknown ID gives nothing', (await byId('ZB-99999', 'Right#Pass1')) === null);
+ok('an empty password gives nothing', (await byId('ZB-00010', '')) === null);
+for (let i = 0; i < 4; i++) await byId('ZB-00010', `Wrong#${i}`);
+await fails('after 5 wrong passwords the ID is paused, even with the right one', null, `select public.email_for_employee_id('ZB-00010', 'Right#Pass1')`, [], /Too many wrong passwords/);
+ok('other IDs are not paused by it', (await byId('ZB-00011', 'Right#Pass1')) === emp.email);
+await admin(`update public.profiles set active = false where id = $1`, [emp.id]);
+ok('a switched-off account is not found by its ID', (await byId('ZB-00011', 'Right#Pass1')) === null);
+await admin(`update public.profiles set active = true where id = $1`, [emp.id]);
+await fails('signed-out visitors cannot read the failure log', null, 'select * from public.sign_in_failures', [], /permission denied/);
+await fails('signed-in people cannot read the failure log either', emp, 'select * from public.sign_in_failures', [], /permission denied/);
+await fails('nobody can clear the failure log through the API', emp, 'delete from public.sign_in_failures', [], /permission denied/);
+await admin('delete from public.sign_in_failures');
+await admin(`insert into public.sign_in_failures (login_id) select 'ZB' || g from generate_series(1, 50) g`);
+await fails('after 50 failures across IDs, ID sign-in pauses for everyone', null, `select public.email_for_employee_id('ZB-00001', 'Right#Pass1')`, [], /paused for a few minutes/);
+await admin('delete from public.sign_in_failures');
+
 // ── Realtime publication ──
 const published = (await admin(`select tablename from pg_publication_tables where pubname = 'supabase_realtime' order by 1`)).map((r) => r.tablename);
 // Every table a live page watches (src/live, useLive) must be published, or Realtime refuses that page's channel.

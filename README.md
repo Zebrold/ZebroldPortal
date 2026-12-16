@@ -1,7 +1,7 @@
 # Zebrold IHL portal
 
-One sign-in page for everyone, and seven portals behind it: Executive, Manager, Employee, HR, Finance, IT and
-Careers. Vite + React 19 on the front, Supabase (Postgres, Auth, Realtime, Storage) behind it. Address:
+One staff sign-in and a separate Careers sign-in, with seven portals behind them: Executive, Manager, Employee,
+HR, Finance, IT and Careers. Vite + React 19 on the front, Supabase (Postgres, Auth, Realtime, Storage) behind it. Address:
 `workspace.zebrold.de`.
 
 ## What is live
@@ -10,7 +10,9 @@ These pages work with real data, for real people, and update live while they are
 
 | Area | Pages |
 |---|---|
-| Sign-in | one sign-in page for every role (`/`), candidate sign-up (`/register`), staff activation (`/activate`), forgotten password (`/reset-password`), sign out (`/logout`) |
+| Staff sign-in | one sign-in for every staff role (`/`) with work email or Zebrold ID, staff activation (`/activate`), forgotten password (`/reset-password`), sign out (`/logout`) |
+| Careers sign-in | candidate sign-in (`/careers/login`), candidate sign-up with college or university, degree, branch and graduation year, or work experience (`/careers/register`), forgotten password (`/careers/reset-password`) |
+| Legal | Enterprise Terms of Service (`/legal/terms`) and Security Governance (`/legal/security`); the Privacy Statement links to zebrold.de |
 | Dashboards | every staff portal's dashboard: clock in and out, open tasks, upcoming leave, who is online, and for HR, IT and executives their numbers |
 | Team chat | `/chat` for all staff: company channels, new channels, direct messages, unread marks, who is online |
 | Attendance | clock in and out (server time, India day), my attendance, team attendance for managers and HR |
@@ -56,7 +58,11 @@ They are safe to show, but nothing on them is saved.
 - **Adding staff.** An executive (Roles and Access), IT (Users) or HR (Roles and Titles) adds the person with
   their work email and role, then sends them the `/activate` link. They choose a password, confirm their email and
   their own portal opens. Only an executive can add another executive.
-- **Candidates** create their own account at `/register`, confirm their email and apply under Open Roles.
+- **Candidates** create their own account at `/careers/register`, confirm their email, sign in at `/careers/login`
+  and apply under Open Roles. HR sees their college, degree, branch and year on every application.
+- **Two doors.** Staff sign in at `/`, candidates at `/careers/login`. Someone who uses the wrong one is not let
+  in; the page tells them which one to use. Staff can type their Zebrold ID (for example `ZB-00001`) instead of
+  their work email.
 - **Hiring:** HR publishes a job (with an optional timed test) → the candidate applies → HR releases the test →
   the candidate takes it (scored on the server) → HR reviews (notes stay private to HR) → HR sends the offer → the
   candidate accepts and uploads documents → HR verifies them → HR issues the Employee ID. At that moment the
@@ -73,9 +79,11 @@ They are safe to show, but nothing on them is saved.
   cannot read.
 - Candidate documents are in a private storage bucket: only the candidate and HR can open them, through
   two-minute links.
+- Signing in with a Zebrold ID is checked inside the database. After 5 wrong passwords for one ID it is paused for
+  15 minutes (the work email still works), and the database never says whether an ID exists.
 - The site asks search engines not to index it (`vercel.json`, `index.html`, `public/robots.txt`).
 
-`npm run db:test` checks all of this (112 checks) on a throw-away local Postgres, without touching Supabase. Run it
+`npm run db:test` checks all of this (124 checks) on a throw-away local Postgres, without touching Supabase. Run it
 after changing anything in `supabase/migrations/`.
 
 ## Run
@@ -118,7 +126,9 @@ src/
   live/                   the live pages (one file each) and hiring.js (stages, documents)
   components/live/        PortalFrame (a live page inside its portal's frame) and small UI pieces
   components/shell/       top bar, icon rail, sidebar and phone tab bar, one file per portal
-  pages/auth/             the sign-in and candidate sign-up pages
+  auth/                   the sign-in pages: StaffSignIn (/), CareersAuth (/careers/login and /careers/register),
+                          AuthPages (activate, reset password), Legal, and AuthShell with their shared parts and styles
+  lib/education.js        colleges and universities, degrees, branches and years for the Careers sign-up
   pages/<portal>/         the design pages: <Page>.desktop.jsx and <Page>.mobile.jsx
 supabase/
   migrations/             the database: tables, rules, functions, realtime, storage

@@ -50,6 +50,7 @@ export function friendlyError(error) {
   const text = String(error?.message || error || 'Something went wrong. Try again.');
   if (/invalid login credentials/i.test(text)) return 'That email and password do not match. Check them and try again.';
   if (/email not confirmed/i.test(text)) return 'Confirm your email first: open the link we sent to your inbox.';
+  if (/Zebrold ID/.test(text)) return text.replace(/^.*?exception:\s*/i, ''); // the ID sign-in's own wording
   if (/rate limit|too many/i.test(text)) return 'Too many attempts. Wait a minute and try again.';
   if (/password should be at least|weak password/i.test(text)) return 'Choose a longer password: at least 8 characters.';
   if (/failed to fetch|networkerror|load failed/i.test(text)) return 'No connection to the server. Check your internet and try again.';

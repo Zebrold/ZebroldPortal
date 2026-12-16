@@ -5,6 +5,7 @@ import { PortalFrame } from '../components/live/PortalFrame.jsx';
 import { Avatar, Button, Card, Dialog, Empty, Field, Grid, Input, Loading, Message, Pill, Row, Select, Stat, TextArea, colors, fmtDate, fmtDateTime, useAction } from '../components/live/ui.jsx';
 import { call, must, useLive } from '../lib/live.js';
 import { supabase } from '../lib/supabase.js';
+import { profileSummary } from '../lib/education.js';
 import { documentName, stageName, stageTone, stages } from './hiring.js';
 import { StaffAdminPanel } from './StaffAdmin.jsx';
 
@@ -164,9 +165,7 @@ function ApplicationDialog({ a, job, person, onClose }) {
       </Row>
       {Object.keys(profile).length ? (
         <div style={{ fontSize: '13.5px', color: colors.soft }}>
-          {[profile.who, profile.college, profile.course, profile.year && `graduating ${profile.year}`, profile.experience, profile.company, profile.role]
-            .filter(Boolean)
-            .join(' · ')}
+          {profileSummary(profile)}
         </div>
       ) : null}
       {a.cover_note ? (
