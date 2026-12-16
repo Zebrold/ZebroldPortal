@@ -295,7 +295,10 @@ await fails('signed-out visitors cannot list jobs', null, 'select * from public.
 
 // ── Realtime publication ──
 const published = (await admin(`select tablename from pg_publication_tables where pubname = 'supabase_realtime' order by 1`)).map((r) => r.tablename);
-ok('live updates are on for every live table', ['applications', 'attendance', 'chat_messages', 'jobs', 'leave_requests', 'profiles', 'tasks'].every((t) => published.includes(t)), published.join());
+// Every table a live page watches (src/live, useLive) must be published, or Realtime refuses that page's channel.
+const watched = ['application_documents', 'application_events', 'applications', 'attendance', 'chat_channels', 'chat_members',
+  'chat_messages', 'jobs', 'leave_requests', 'profiles', 'staff_invites', 'tasks'];
+ok('live updates are on for every table a live page watches', watched.every((t) => published.includes(t)), watched.filter((t) => !published.includes(t)).join());
 ok('answer keys and reviews never stream', !published.includes('job_tests') && !published.includes('application_reviews'));
 
 console.log(`${pass} passed, ${failures.length} failed`);

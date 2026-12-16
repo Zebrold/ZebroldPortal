@@ -2,7 +2,7 @@
 
 One sign-in page for everyone, and seven portals behind it: Executive, Manager, Employee, HR, Finance, IT and
 Careers. Vite + React 19 on the front, Supabase (Postgres, Auth, Realtime, Storage) behind it. Address:
-`portal.zebrold.de`.
+`workspace.zebrold.de`.
 
 ## What is live
 
@@ -37,8 +37,8 @@ They are safe to show, but nothing on them is saved.
    ```
    Safe to run again after changes.
 4. **Authentication > URL Configuration**
-   - Site URL: `https://portal.zebrold.de`
-   - Redirect URLs: `https://portal.zebrold.de/**` and `http://localhost:5173/**`
+   - Site URL: `https://workspace.zebrold.de`
+   - Redirect URLs: `https://workspace.zebrold.de/**` and `http://localhost:5173/**`
 5. **Authentication > Providers > Email**: keep **Confirm email on**. Staff roles are applied only once the
    person has confirmed their email, so this is what stops someone from claiming another person's invite.
 6. **Authentication > Emails > SMTP Settings**: set your own mail server, for example a Hostinger mailbox
@@ -90,15 +90,17 @@ npm run db:first-admin -- <email> "<name>" [role] ["title"]
 npm run db:test        # check the database rules locally
 ```
 
-## Publish on portal.zebrold.de (Vercel)
+## Publish on workspace.zebrold.de (Vercel)
 
 1. Import the GitHub repository in Vercel as its own project. `vercel.json` is ready.
 2. **Settings > Environment Variables**: add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (same values as in
    `.env.local`) for Production and Preview. Do **not** add `SUPABASE_DB_URL`. Redeploy after adding them.
-3. **Settings > Deployment Protection**: turn it off for production, so staff and candidates can reach the
-   sign-in page. The data is protected by sign-in and the database rules.
-4. **Settings > Domains**: add `portal.zebrold.de`, then add the CNAME record for `portal` that Vercel shows at the
-   DNS provider of zebrold.de (Hostinger).
+3. **Settings > Deployment Protection**: leave it on "Standard Protection". It keeps the `*.vercel.app` addresses
+   private but leaves `workspace.zebrold.de` open, so staff and candidates can reach the sign-in page. The data is
+   protected by sign-in and the database rules.
+4. **Settings > Domains**: add `workspace.zebrold.de`. Then in Hostinger, **DNS / Nameservers > DNS records** (not the
+   Subdomains tab), add the record Vercel shows: type `CNAME`, name `workspace`, target the value Vercel gives.
+   Vercel checks it and adds the HTTPS certificate by itself, usually within minutes.
 
 If the sign-in page says "The portal is not connected to its database yet", the two `VITE_` variables are missing
 from that deployment.

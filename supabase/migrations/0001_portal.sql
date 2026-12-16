@@ -788,7 +788,7 @@ do $$
 declare
   t text;
 begin
-  foreach t in array array['profiles', 'chat_channels', 'chat_messages', 'attendance', 'leave_requests', 'tasks', 'jobs',
+  foreach t in array array['profiles', 'chat_channels', 'chat_members', 'chat_messages', 'attendance', 'leave_requests', 'tasks', 'jobs',
     'applications', 'application_events', 'application_documents', 'staff_invites'] loop
     if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t) then
       execute format('alter publication supabase_realtime add table public.%I', t);
